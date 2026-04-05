@@ -1,0 +1,1581 @@
+@charset "UTF-8";
+
+/* ===== Fonts ===== */
+@import url('https://fonts.googleapis.com/css2?family=Satisfy&display=swap');
+
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Times New Roman", "游明朝", YuMincho, "ヒラギノ明朝 ProN W3", "Hiragino Mincho ProN", "メイリオ", Meiryo, serif;
+  font-size: 14px;
+  line-height: 2.28;
+  color: #000;
+  background: url(../images/page-bg-scaled.jpg);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: bottom;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* ===== Header ===== */
+.header {
+  background: url(../images/wood_bg.jpg) center;
+  padding: 0;
+  position: relative;
+  z-index: 800;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100px;
+  padding: 0 20px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+}
+
+.header-logo {
+  display: inline-block;
+  line-height: 1;
+}
+
+.header-logo img {
+  height: 60px;
+  width: auto;
+  display: block;
+}
+
+.header-tel {
+  display: none;
+}
+
+/* ===== Navigation ===== */
+.nav {
+  width: 68%;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 20px 0 0;
+  margin: 0;
+}
+
+.nav-list li {
+  display: inline-block;
+  position: relative;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-list li a {
+  display: block;
+  padding: 0;
+  margin: 0;
+  color: #fff;
+  font-family: 'Satisfy', cursive;
+  font-size: 22px;
+  line-height: 29px;
+  text-align: center;
+  position: relative;
+  transition: none;
+}
+
+.nav-list li a:hover {
+  opacity: 1;
+}
+
+.nav-list li a span {
+  display: block;
+  font-family: "Times New Roman", "游明朝", YuMincho, "ヒラギノ明朝 ProN W3", "Hiragino Mincho ProN", "メイリオ", Meiryo, serif;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 29px;
+}
+
+/* ===== Hamburger Menu ===== */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  z-index: 900;
+  top: 0;
+  right: 0;
+  width: 48px;
+  height: 48px;
+  background-color: #d2593e;
+  cursor: pointer;
+}
+
+.hamburger span {
+  position: absolute;
+  display: block;
+  width: 28px;
+  height: 2px;
+  background-color: #fff;
+  border-radius: 1px;
+  transition: all 0.25s 0.25s;
+}
+
+.hamburger span:nth-child(1) {
+  top: 12px;
+}
+
+.hamburger span:nth-child(2) {
+  top: 19px;
+  opacity: 1;
+}
+
+.hamburger span:nth-child(3) {
+  top: 26px;
+}
+
+.hamburger.open span:nth-child(1) {
+  top: 19px;
+  transform: rotate(45deg);
+  transition: all 0.5s;
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.hamburger.open span:nth-child(3) {
+  top: 19px;
+  transform: rotate(-45deg);
+  transition: all 0.5s;
+}
+
+/* ===== Main Visual / Hero ===== */
+.hero {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* ===== Sub-page Hero ===== */
+.page-hero {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero img {
+  width: 100%;
+  height: 600px;
+  object-fit: cover;
+  display: block;
+}
+
+.page-hero-overlay {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Times New Roman", "游明朝", YuMincho, "ヒラギノ明朝 ProN W3", "Hiragino Mincho ProN", serif;
+}
+
+.page-hero-title {
+  font-family: 'Satisfy', cursive;
+  font-size: 45px;
+  font-weight: normal;
+  color: #fff;
+  text-shadow: 0 0 3px rgba(78, 35, 3, 0.47);
+  line-height: 1.4;
+  margin: 0 0 4px;
+}
+
+.page-hero-subtitle {
+  font-size: 20px;
+  color: #fff;
+  text-shadow: 0 0 3px #000;
+  line-height: 1.4;
+}
+
+/* ===== Section Common ===== */
+.section {
+  padding: 80px 20px;
+}
+
+.section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.section-narrow {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Two-line section title (script + Japanese) */
+.section-title {
+  font-family: 'Satisfy', cursive;
+  font-size: 40px;
+  font-weight: normal;
+  text-align: center;
+  color: #3e2300;
+  margin-bottom: 0;
+  line-height: 1.2;
+}
+
+.section-title-jp {
+  font-family: "Times New Roman", "游明朝", YuMincho, "ヒラギノ明朝 ProN W3", "Hiragino Mincho ProN", serif;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: center;
+  color: #3e2300;
+  margin-bottom: 40px;
+}
+
+/* Title bar style (wood background bar) */
+.title-bar {
+  background: url(../images/wood_bg.jpg) center;
+  color: #fff;
+  padding: 4px 10px 4px 30px;
+  margin-bottom: 30px;
+}
+
+.title-bar .section-title {
+  font-size: 30px;
+  color: #fff;
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0;
+  text-align: left;
+}
+
+.title-bar .section-title-jp {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 15px;
+  color: #fff;
+  padding: 5px 0 0 8px;
+  margin: 0;
+}
+
+.section-text {
+  font-size: 14px;
+  line-height: 2.28;
+  color: #000;
+  text-align: center;
+}
+
+/* White variant for dark backgrounds */
+.section-title.white { color: #fff; }
+.section-title-jp.white { color: #fff; }
+
+/* ===== Welcome Section ===== */
+.welcome {
+  padding: 100px 20px 130px;
+  background-image: url(../images/top-greeting-bg1-1.png);
+  background-repeat: no-repeat;
+  background-position: left top;
+  background-size: 22% auto;
+}
+
+.welcome .section-title {
+  color: #d2593e;
+}
+
+.welcome .section-title-jp {
+  color: #d2593e;
+}
+
+.welcome .section-text {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* ===== Online Shop ===== */
+.online-shop {
+  text-align: center;
+  background-color: transparent;
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 200px;
+}
+
+.shop-deco-img {
+  position: absolute;
+  bottom: 30px;
+  right: 0;
+  height: 150px;
+  width: auto;
+  pointer-events: none;
+}
+
+.online-shop .section-title {
+  font-family: "Times New Roman", "游明朝", YuMincho, "ヒラギノ明朝 ProN W3", "Hiragino Mincho ProN", serif;
+  font-size: 36px;
+  font-weight: bold;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #d2593e;
+}
+
+.online-shop .section-text {
+  max-width: 700px;
+  margin: 0 auto 18px;
+  font-size: 15px;
+}
+
+.shop-link-text {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+
+.shop-link-text a {
+  color: #333;
+}
+
+.shop-link-text a:hover {
+  color: #d2593e;
+}
+
+.online-shop .shop-banner {
+  max-width: 440px;
+  margin: 0 auto;
+  display: block;
+}
+
+.online-shop .shop-banner img {
+  width: 100%;
+  display: block;
+}
+
+.online-shop .shop-banner:hover img {
+  opacity: 0.85;
+}
+
+/* ===== Menu Cards (Top page subpage links) ===== */
+.menu-cards {
+  background-color: transparent;
+}
+
+.menu-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.menu-card {
+  text-align: center;
+  position: relative;
+}
+
+.menu-card .card-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  margin-bottom: 20px;
+}
+
+.menu-card .card-img:hover {
+  opacity: 0.7;
+}
+
+.menu-card .card-title {
+  font-family: 'Satisfy', cursive;
+  font-size: 24px;
+  font-weight: normal;
+  color: #3e2300;
+  margin-bottom: 0;
+  line-height: 1.2;
+}
+
+.menu-card .card-title-jp {
+  font-family: "Times New Roman", "游明朝", YuMincho, "ヒラギノ明朝 ProN W3", "Hiragino Mincho ProN", serif;
+  font-size: 15px;
+  font-weight: bold;
+  color: #3e2300;
+  margin-bottom: 15px;
+}
+
+.menu-card .card-text {
+  font-size: 14px;
+  line-height: 2;
+  color: #000;
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+/* "View More" button */
+.card-link {
+  max-width: 300px;
+  display: block;
+  margin: 0 auto;
+  font-family: 'Satisfy', cursive;
+  height: 70px;
+  line-height: 70px;
+  font-size: 20px;
+  color: #3e2300 !important;
+  text-align: center;
+  background: none;
+  border: 1px solid rgba(0, 0, 0, 1);
+  position: relative;
+  transition: background 0.3s;
+}
+
+.card-link:hover {
+  background: #fff;
+  opacity: 1;
+}
+
+.card-link::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  background-color: #d2593e;
+  position: absolute;
+  top: 50%;
+  right: 10px;
+}
+
+/* ===== Topics / Blog Section ===== */
+.blog-section {
+  background-color: transparent;
+}
+
+.blog-list {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 80px;
+  padding: 10px 0 40px;
+  max-height: none;
+  overflow-y: visible;
+}
+
+.blog-item {
+  display: block;
+  padding: 25px 0;
+  margin: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.blog-item .blog-thumb {
+  display: none;
+}
+
+.blog-item .blog-content {
+  display: block;
+  width: 100%;
+}
+
+.blog-item .blog-content .blog-date {
+  display: block;
+  width: auto;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.8;
+  margin: 0 0 6px;
+}
+
+.blog-item .blog-content .blog-category {
+  display: none;
+}
+
+.blog-item .blog-content .blog-title {
+  display: block;
+  width: auto;
+  font-size: 14px;
+  color: #fff;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.blog-item .blog-content .blog-title a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.blog-item .blog-content .blog-title a:hover {
+  opacity: 0.7;
+}
+
+.blog-item .blog-content .blog-excerpt {
+  display: none;
+}
+
+.blog-more-btn {
+  display: block;
+  max-width: 360px;
+  margin: 10px auto 0;
+  font-family: 'Satisfy', cursive;
+  height: 70px;
+  line-height: 70px;
+  font-size: 22px;
+  color: #3e2300 !important;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #000;
+  position: relative;
+  transition: opacity 0.3s;
+}
+
+.blog-more-btn:hover {
+  opacity: 0.85;
+}
+
+.blog-more-btn::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  background-color: #d2593e;
+  position: absolute;
+  top: 50%;
+  right: 15px;
+}
+
+@media screen and (max-width: 768px) {
+  .blog-list {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* ===== Concept Page ===== */
+.concept-section {
+  background-color: transparent;
+}
+
+.concept-text {
+  max-width: 700px;
+  margin: 0 auto;
+  font-size: 14px;
+  line-height: 2.28;
+  color: #000;
+  text-align: center;
+}
+
+.concept-text h3 {
+  font-family: 'Satisfy', cursive;
+  font-size: 22px;
+  font-weight: normal;
+  letter-spacing: 0.1em;
+  margin-bottom: 30px;
+  color: #3e2300;
+}
+
+.kodawari-section {
+  background-color: transparent;
+}
+
+.kodawari-inner {
+  display: flex;
+  gap: 50px;
+  align-items: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.kodawari-inner .kodawari-img {
+  width: 45%;
+  flex-shrink: 0;
+}
+
+.kodawari-inner .kodawari-img img {
+  width: 100%;
+}
+
+.kodawari-inner .kodawari-text {
+  flex: 1;
+  font-size: 14px;
+  line-height: 2.28;
+  color: #000;
+}
+
+.kodawari-inner .kodawari-text h3 {
+  font-family: 'Satisfy', cursive;
+  font-size: 22px;
+  font-weight: normal;
+  margin-bottom: 20px;
+  letter-spacing: 0.1em;
+  color: #3e2300;
+}
+
+/* ===== Menu Page ===== */
+.menu-section {
+  padding: 80px 20px;
+  background-color: transparent;
+}
+
+.menu-table-wrap {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.menu-note {
+  font-size: 13px;
+  color: #888;
+  text-align: right;
+  margin-bottom: 10px;
+}
+
+.menu-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+}
+
+.menu-table tr {
+  border-bottom: 1px solid #b8a894;
+}
+
+.menu-table th,
+.menu-table td {
+  padding: 17px 0 16px;
+  border: 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.menu-table th {
+  padding-right: 15px;
+  font-weight: 500;
+}
+
+.menu-table td:first-child {
+  width: 65%;
+}
+
+.menu-table td:last-child {
+  text-align: right;
+  color: #d2593e;
+  font-weight: bold;
+}
+
+.menu-table .menu-desc {
+  display: block;
+  font-size: 12px;
+  color: #999;
+  margin-top: 3px;
+}
+
+/* ===== Dressing Page ===== */
+.dressing-intro {
+  text-align: center;
+  font-size: 14px;
+  line-height: 2.28;
+  color: #000;
+  max-width: 700px;
+  margin: 0 auto 40px;
+}
+
+.seijin-section {
+  text-align: center;
+  background-color: transparent;
+}
+
+.seijin-section .seijin-img {
+  max-width: 500px;
+  margin: 0 auto 30px;
+}
+
+.seijin-price {
+  font-size: 22px;
+  font-family: 'Satisfy', cursive;
+  color: #3e2300;
+  margin: 20px 0;
+}
+
+.seijin-detail {
+  font-size: 14px;
+  color: #000;
+  line-height: 2;
+}
+
+/* Dressing title with background */
+.dressing-title-bg {
+  text-align: center;
+  margin-bottom: 31px;
+}
+
+.dressing-title-bg .section-title {
+  background: linear-gradient(135deg, #d2593e 0%, #c04a32 100%);
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  font-family: "Times New Roman", "游明朝", YuMincho, "ヒラギノ明朝 ProN W3", "Hiragino Mincho ProN", serif;
+  text-align: center;
+  padding: 9px 15px 11px;
+  margin-bottom: 21px;
+  display: inline-block;
+}
+
+/* ===== Relaxation Page ===== */
+.relax-category {
+  padding: 80px 20px;
+  background-color: transparent;
+}
+
+.relax-inner {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.relax-inner.reverse {
+  flex-direction: row-reverse;
+}
+
+.relax-inner .relax-img {
+  width: 40%;
+  flex-shrink: 0;
+}
+
+.relax-inner .relax-img img {
+  width: 100%;
+}
+
+.relax-inner .relax-content {
+  flex: 1;
+}
+
+.relax-inner .relax-content h3 {
+  font-family: 'Satisfy', cursive;
+  font-size: 22px;
+  font-weight: normal;
+  letter-spacing: 0.1em;
+  margin-bottom: 5px;
+  color: #3e2300;
+}
+
+.relax-inner .relax-content .subtitle-jp {
+  font-size: 15px;
+  font-weight: bold;
+  color: #3e2300;
+  margin-bottom: 20px;
+}
+
+.relax-inner .relax-content p {
+  font-size: 14px;
+  line-height: 2;
+  color: #000;
+  margin-bottom: 15px;
+}
+
+/* ===== Salon Info / Gallery ===== */
+.gallery-section {
+  background-color: transparent;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.gallery-grid img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+
+.info-section {
+  background-color: transparent;
+}
+
+.info-table {
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.info-table tr {
+  border-bottom: 1px solid #b8a894;
+}
+
+.info-table th {
+  padding: 17px 0 16px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #d2593e;
+  text-align: left;
+  width: 130px;
+  vertical-align: top;
+}
+
+.info-table td {
+  padding: 17px 0 16px;
+  font-size: 14px;
+  color: #000;
+}
+
+.map-section {
+  width: 100%;
+}
+
+.map-section iframe {
+  width: 100%;
+  height: 400px;
+  border: 0;
+}
+
+/* ===== Footer ===== */
+.footer {
+  background: #f2ece5;
+  color: #333;
+  padding: 0;
+  overflow: hidden;
+}
+
+.footer-desc {
+  padding: 60px 0 50px;
+}
+
+.footer-desc-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  padding: 0 30px;
+}
+
+.footer-info {
+  flex: 0 0 45%;
+  max-width: 500px;
+}
+
+.footer-logo {
+  display: block;
+  margin-bottom: 35px;
+}
+
+.footer-logo img {
+  height: auto;
+  width: 230px;
+  display: block;
+}
+
+.footer-tel {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.footer-tel a {
+  font-size: 38px;
+  font-weight: bold;
+  color: #222 !important;
+  font-family: "Times New Roman", serif;
+  letter-spacing: 0.03em;
+}
+
+.footer-tel-icon {
+  color: #d2593e;
+  font-size: 32px;
+}
+
+.footer-tel-note {
+  color: #d2593e;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.footer-info p {
+  font-size: 15px;
+  line-height: 2.2;
+  color: #333;
+  margin-bottom: 35px;
+}
+
+.footer-info p a {
+  color: #333;
+}
+
+.footer-nav-list {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.footer-nav-list li {
+  display: inline-block;
+  border-right: 1px solid #666;
+  line-height: 1;
+}
+
+.footer-nav-list li:last-child {
+  border: 0;
+}
+
+.footer-nav-list li a {
+  color: #333;
+  font-size: 13px;
+  padding: 0 10px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-family: "Times New Roman", "游明朝", YuMincho, "ヒラギノ明朝 ProN W3", "Hiragino Mincho ProN", serif;
+}
+
+.footer-nav-list li:first-child a {
+  padding-left: 0;
+}
+
+.footer-nav-list li a:hover {
+  text-decoration: none;
+  opacity: 1;
+}
+
+/* Map column */
+.footer-map {
+  flex: 0 0 48%;
+  max-width: 48%;
+}
+
+.footer-map iframe {
+  width: 100%;
+  height: 360px;
+  border: 0;
+  display: block;
+}
+
+/* Bottom bar */
+.footer-bottom {
+  background: url(../images/wood_bg.jpg) center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 30px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-copyright {
+  font-size: 13px;
+  color: #fff;
+}
+
+.footer-partners {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-partners img {
+  height: 28px;
+  opacity: 0.85;
+  transition: opacity 0.3s;
+}
+
+.footer-partners img:hover {
+  opacity: 1;
+}
+
+/* ===== Page Top Button ===== */
+#pc-backtop {
+  display: block;
+  position: fixed;
+  z-index: 500;
+  bottom: 90px;
+  right: 50px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  width: 32px;
+  height: 32px;
+}
+
+#pc-backtop svg {
+  fill: skyblue;
+  width: 100%;
+  height: 100%;
+}
+
+#pc-backtop.is-visible {
+  opacity: 1;
+}
+
+#pc-backtop.is-visible:hover {
+  opacity: 0.7;
+}
+
+#pc-backtop a {
+  display: block;
+}
+
+/* Old class support */
+.pagetop {
+  display: none;
+}
+
+/* ===== Mobile Footer Icons ===== */
+.sp-footer-icons {
+  display: none;
+  justify-content: space-around;
+  align-items: center;
+  position: fixed;
+  z-index: 600;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  padding-bottom: calc(env(safe-area-inset-bottom) / 2);
+  background: #4f4f4f;
+}
+
+.sp-footer-icons a {
+  display: block;
+  width: 100%;
+  line-height: 1;
+  text-align: center;
+  background-color: #d2593e;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 11px 0;
+  border-left: 1px solid #fff;
+  color: #fff;
+}
+
+.sp-footer-icons a:first-child {
+  border-left: 0;
+}
+
+.sp-footer-icons svg {
+  display: block;
+  text-align: center;
+  fill: #fff;
+  width: 100%;
+  height: 16px;
+  margin-bottom: 4px;
+}
+
+/* ===== Topics Section ===== */
+.topics-section {
+  background: url(../images/wood_bg.jpg) center;
+}
+
+.topics-list {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.topics-item {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+}
+
+.topics-date {
+  width: 100px;
+  font-size: 14px;
+  color: #fff;
+  line-height: 2.2;
+  flex: none;
+}
+
+.topics-category {
+  width: 85px;
+  height: 22px;
+  line-height: 22px;
+  border: 1px solid #fff;
+  text-align: center;
+  color: #fff;
+  font-size: 12px;
+  margin: 6px 15px 0 0;
+  flex: none;
+}
+
+.topics-title {
+  width: calc(100% - 215px);
+  font-size: 14px;
+  color: #fff;
+  line-height: 2.2;
+  flex: none;
+}
+
+.topics-title a {
+  color: #fff;
+}
+
+.topics-title a:hover {
+  opacity: 0.7;
+}
+
+/* ===== Menu Showcase (full-width overlay style) ===== */
+.menu-showcase {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.menu-showcase-bg {
+  width: 100%;
+  height: 580px;
+  object-fit: cover;
+  display: block;
+}
+
+.menu-showcase-overlay {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 6%;
+  width: 42%;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 50px 45px;
+  box-sizing: border-box;
+}
+
+.menu-showcase.right .menu-showcase-overlay {
+  left: auto;
+  right: 6%;
+}
+
+.menu-showcase-overlay .section-title {
+  text-align: center;
+  margin-bottom: 0;
+}
+
+.menu-showcase-overlay .section-title-jp {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.menu-showcase-text {
+  font-size: 14px;
+  line-height: 2;
+  color: #000;
+  margin-bottom: 25px;
+}
+
+.menu-showcase-btn {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  font-family: 'Satisfy', cursive;
+  height: 60px;
+  line-height: 60px;
+  font-size: 18px;
+  color: #3e2300 !important;
+  text-align: center;
+  background: none;
+  border: 1px solid #000;
+  position: relative;
+  transition: background 0.3s;
+}
+
+.menu-showcase-btn:hover {
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 1;
+}
+
+.menu-showcase-btn::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  background-color: #d2593e;
+  position: absolute;
+  top: 50%;
+  right: 12px;
+}
+
+@media screen and (max-width: 980px) {
+  .menu-showcase-bg {
+    height: 480px;
+  }
+
+  .menu-showcase-overlay {
+    width: 55%;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .menu-showcase-bg {
+    height: 240px;
+    object-position: center;
+  }
+
+  .menu-showcase-overlay,
+  .menu-showcase.right .menu-showcase-overlay {
+    position: static;
+    transform: none;
+    width: 100%;
+    padding: 40px 20px;
+    background: rgba(255, 255, 255, 0.92);
+  }
+}
+
+/* ===== Calendar Section ===== */
+.calendar-section {
+  background-color: #fff;
+}
+
+.calendar-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.calendar-month {
+  flex: 1;
+  min-width: 380px;
+  border: 1px solid #ccc;
+  background: #fff;
+}
+
+.calendar-month-title {
+  font-family: "Times New Roman", "游明朝", YuMincho, serif;
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  padding: 14px 16px 10px;
+  margin: 0;
+}
+
+.calendar-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  font-size: 14px;
+}
+
+.calendar-table thead th {
+  background: #e8e8e8;
+  color: #333;
+  padding: 8px 4px;
+  font-weight: normal;
+  font-size: 13px;
+  border: none;
+}
+
+.calendar-table thead th.sun { color: #c0392b; }
+.calendar-table thead th.sat { color: #2471a3; }
+
+.calendar-table td {
+  padding: 9px 4px;
+  border: 1px solid #e8e8e8;
+  color: #333;
+  line-height: 1.4;
+}
+
+.calendar-table td.empty {
+  background: transparent;
+  border-color: transparent;
+}
+
+.calendar-table td.sun { color: #c0392b; }
+.calendar-table td.sat { color: #2471a3; }
+
+.calendar-table td.closed {
+  background: #c0392b;
+  color: #fff !important;
+  font-weight: normal;
+}
+
+.calendar-note {
+  max-width: 1100px;
+  margin: 15px auto 0;
+  font-size: 13px;
+  color: #333;
+  text-align: left;
+  line-height: 1.8;
+}
+
+@media screen and (max-width: 900px) {
+  .calendar-month {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .calendar-wrap {
+    flex-direction: column;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .topics-title {
+    width: 100%;
+  }
+
+  .calendar-wrap {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .calendar-month {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* ===== Fade-in Animation ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Nav Overlay ===== */
+.nav-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 690;
+}
+
+.nav-overlay.active {
+  display: block;
+}
+
+/* ===== Responsive ===== */
+@media screen and (max-width: 1180px) {
+  .header-inner {
+    height: auto;
+    padding: 10px 20px;
+  }
+
+  .header-left {
+    text-align: center;
+  }
+
+  .hamburger {
+    display: flex;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .nav {
+    position: fixed;
+    z-index: 700;
+    top: 0;
+    left: -100vw;
+    right: auto;
+    bottom: auto;
+    overflow-y: auto;
+    background-color: #d2593e;
+    display: flex;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+    transition: left 0.3s linear;
+  }
+
+  .nav.open {
+    left: 0;
+  }
+
+  .nav-list {
+    background: none;
+    padding: 0 2%;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .nav-list li {
+    padding: 15px 10px;
+    background: none;
+    text-align: left;
+    border-bottom: dotted 1px #fff;
+    width: 100%;
+    display: block;
+  }
+
+  .nav-list li a {
+    color: #fff;
+  }
+
+  #pc-backtop {
+    display: none;
+  }
+
+  .page-hero img {
+    height: 50vh;
+  }
+
+  .hero img {
+    height: 50vh;
+    object-fit: cover;
+  }
+}
+
+@media screen and (max-width: 980px) {
+  #pc-backtop {
+    display: none;
+  }
+
+  .sp-footer-icons {
+    display: flex;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .section {
+    padding: 50px 15px;
+  }
+
+  .section-title {
+    font-size: 30px;
+  }
+
+  .section-inner {
+    width: 96%;
+  }
+
+  .menu-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .kodawari-inner {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .kodawari-inner .kodawari-img {
+    width: 100%;
+  }
+
+  .relax-inner,
+  .relax-inner.reverse {
+    flex-direction: column;
+  }
+
+  .relax-inner .relax-img {
+    width: 100%;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .blog-item .blog-content .blog-title {
+    width: 100%;
+  }
+
+  .welcome {
+    padding: 50px 15px;
+  }
+
+  .page-hero-title {
+    font-size: 30px;
+  }
+
+  .page-hero-subtitle {
+    font-size: 16px;
+  }
+}
+
+@media screen and (max-width: 680px) {
+  .section-inner {
+    width: 92%;
+  }
+
+  .hero img,
+  .page-hero img {
+    height: 400px;
+  }
+
+  .footer-desc {
+    padding-bottom: 0;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .hero img {
+    height: 300px;
+  }
+
+  .page-hero img {
+    height: 200px;
+  }
+
+  .page-hero-title {
+    font-size: 24px;
+  }
+
+  .page-hero-subtitle {
+    font-size: 14px;
+  }
+}
